@@ -1,0 +1,72 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  AGENT
+  SEEKER
+}
+
+enum PropertyType {
+  APARTMENT
+  HOUSE
+  VILLA
+  PLOT
+}
+
+enum ListingType {
+  SALE
+  RENT
+}
+
+model User {
+  id           String     @id @default(cuid())
+  name         String
+  email        String     @unique
+  passwordHash String
+  role         Role       @default(SEEKER)
+  properties   Property[]
+  enquiries    Enquiry[]
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+}
+
+model Property {
+  id           String       @id @default(cuid())
+  title        String
+  description  String
+  location     String
+  price        Int
+  bhk          Int
+  propertyType PropertyType
+  listingType  ListingType
+  areaSqft     Int?
+  images       String[]
+  agentId      String
+  agent        User         @relation(fields: [agentId], references: [id])
+  enquiries    Enquiry[]
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  @@index([location])
+  @@index([bhk])
+  @@index([price])
+}
+
+model Enquiry {
+  id         String   @id @default(cuid())
+  propertyId String
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  name       String
+  email      String
+  phone      String
+  message    String
+  seekerId   String?
+  seeker     User?    @relation(fields: [seekerId], references: [id])
+  createdAt  DateTime @default(now())
+}
