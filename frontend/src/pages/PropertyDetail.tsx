@@ -15,7 +15,7 @@ const enquirySchema = z.object({
 });
 type EnquiryForm = z.infer<typeof enquirySchema>;
 
-function formatPrice(price: number, listingType: string) {
+function formatPrice(price: number, _listingType: string) {
   if (price >= 10000000) return `₹${(price / 10000000).toFixed(1)} Cr`;
   if (price >= 100000) return `₹${(price / 100000).toFixed(1)} L`;
   return `₹${price.toLocaleString('en-IN')}`;

@@ -6,7 +6,7 @@ import type { PaginatedResponse, Property } from '../lib/types';
 const propertyTypes = ['', 'APARTMENT', 'HOUSE', 'VILLA', 'PLOT'];
 const listingTypes = ['', 'SALE', 'RENT'];
 
-function formatPrice(price: number, listingType: string) {
+function formatPrice(price: number, _listingType: string) {
   if (price >= 10000000) return `₹${(price / 10000000).toFixed(1)} Cr`;
   if (price >= 100000) return `₹${(price / 100000).toFixed(1)} L`;
   return `₹${price.toLocaleString('en-IN')}`;
