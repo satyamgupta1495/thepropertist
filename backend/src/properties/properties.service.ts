@@ -98,6 +98,18 @@ export class PropertiesService {
     return property;
   }
 
+  async recordView(propertyId: string, ipHash?: string) {
+    const property = await this.prisma.property.findUnique({
+      where: { id: propertyId },
+    });
+    if (!property) {
+      throw new NotFoundException('Property not found');
+    }
+    await this.prisma.propertyView.create({
+      data: { propertyId, ipHash },
+    });
+  }
+
   async create(agentId: string, dto: CreatePropertyDto) {
     return this.prisma.property.create({
       data: {

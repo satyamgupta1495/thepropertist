@@ -10,6 +10,7 @@ A full-stack property listing platform (real-estate portal) built with NestJS + 
 - **Property detail** pages with enquiry forms
 - **JWT authentication** with role-based access (Agent / Seeker)
 - **Agent dashboard** to manage own listings (CRUD) and view received enquiries
+- **Analytics dashboard** with Chart.js — KPI cards, trends, property/listing breakdowns, conversion metrics
 - **Rate-limited** enquiry submissions (5/min per IP)
 - **Optional seeker attribution** — logged-in seekers are linked to their enquiries
 - **Swagger API docs** at `/api/docs`
@@ -28,6 +29,7 @@ A full-stack property listing platform (real-estate portal) built with NestJS + 
 | Rate Limiting | `@nestjs/throttler` |
 | Frontend | React + TypeScript (Vite) |
 | Styling | Tailwind CSS |
+| Charts | Chart.js + react-chartjs-2 |
 | State/Data | TanStack Query, React Hook Form + Zod, Axios |
 
 ## Prerequisites
@@ -92,11 +94,13 @@ Frontend runs at `http://localhost:5173`.
 
 All seeded users share the password: **`Password123!`**
 
-| Email | Role |
-|-------|------|
-| `agent1@example.com` | AGENT |
-| `agent2@example.com` | AGENT |
-| `seeker@example.com` | SEEKER |
+| Email | Role | Properties |
+|-------|------|------------|
+| `agent1@example.com` | AGENT | 6 listings |
+| `agent2@example.com` | AGENT | 6 listings |
+| `seeker@example.com` | SEEKER | — |
+
+Seed creates **12 properties**, **~48 enquiries**, and **~250 property views** spread over 6 months for realistic analytics data.
 
 ## Migrations & Seed
 

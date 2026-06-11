@@ -7,6 +7,7 @@ import {
   Body,
   Param,
   Query,
+  Req,
   UseGuards,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags, ApiOperation } from '@nestjs/swagger';
@@ -42,8 +43,12 @@ export class PropertiesController {
 
   @Get(':id')
   @ApiOperation({ summary: 'Get a single property by ID' })
-  findOne(@Param('id') id: string) {
-    return this.propertiesService.findOne(id);
+  async findOne(@Param('id') id: string, @Req() req: any) {
+    const property = await this.propertiesService.findOne(id);
+    // Fire and forget - don't block response
+    const ip = req.ip || req.socket?.remoteAddress || '';
+    this.propertiesService.recordView(id, ip).catch(() => {});
+    return property;
   }
 
   @Post()

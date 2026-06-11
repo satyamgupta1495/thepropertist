@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
+import ImageUpload from './ImageUpload';
 
 const schema = z.object({
   title: z.string().min(1, 'Title is required'),
@@ -11,7 +13,6 @@ const schema = z.object({
   propertyType: z.enum(['APARTMENT', 'HOUSE', 'VILLA', 'PLOT']),
   listingType: z.enum(['SALE', 'RENT']),
   areaSqft: z.coerce.number().int().min(0).optional().or(z.literal('')),
-  images: z.string(),
 });
 
 export type PropertyFormData = {
@@ -33,6 +34,8 @@ interface Props {
 }
 
 export default function PropertyForm({ defaultValues, onSubmit, submitLabel }: Props) {
+  const [images, setImages] = useState<string[]>(defaultValues?.images || []);
+
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm({
     resolver: zodResolver(schema),
     defaultValues: {
@@ -44,7 +47,6 @@ export default function PropertyForm({ defaultValues, onSubmit, submitLabel }: P
       propertyType: defaultValues?.propertyType || 'APARTMENT',
       listingType: defaultValues?.listingType || 'SALE',
       areaSqft: defaultValues?.areaSqft || '',
-      images: defaultValues?.images?.join(', ') || '',
     },
   });
 
@@ -52,10 +54,7 @@ export default function PropertyForm({ defaultValues, onSubmit, submitLabel }: P
     const payload: PropertyFormData = {
       ...data,
       areaSqft: data.areaSqft ? Number(data.areaSqft) : null,
-      images: data.images
-        .split(',')
-        .map((s: string) => s.trim())
-        .filter(Boolean),
+      images,
     };
     await onSubmit(payload);
   };
@@ -116,10 +115,7 @@ export default function PropertyForm({ defaultValues, onSubmit, submitLabel }: P
         <input type="number" {...register('areaSqft')} className={inputClass} />
       </div>
 
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">Image URLs (comma-separated)</label>
-        <input {...register('images')} className={inputClass} placeholder="https://example.com/img1.jpg, https://example.com/img2.jpg" />
-      </div>
+      <ImageUpload images={images} onChange={setImages} />
 
       <button
         type="submit"

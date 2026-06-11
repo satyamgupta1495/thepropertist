@@ -7,6 +7,7 @@ import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
 import { PropertiesModule } from './properties/properties.module';
 import { EnquiriesModule } from './enquiries/enquiries.module';
+import { AnalyticsModule } from './analytics/analytics.module';
 
 @Module({
   imports: [
@@ -17,6 +18,7 @@ import { EnquiriesModule } from './enquiries/enquiries.module';
     UsersModule,
     PropertiesModule,
     EnquiriesModule,
+    AnalyticsModule,
   ],
   providers: [
     {

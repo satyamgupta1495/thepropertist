@@ -50,6 +50,7 @@ model Property {
   agentId      String
   agent        User         @relation(fields: [agentId], references: [id])
   enquiries    Enquiry[]
+  views        PropertyView[]
   createdAt    DateTime     @default(now())
   updatedAt    DateTime     @updatedAt
 
@@ -69,4 +70,15 @@ model Enquiry {
   seekerId   String?
   seeker     User?    @relation(fields: [seekerId], references: [id])
   createdAt  DateTime @default(now())
+}
+
+model PropertyView {
+  id         String   @id @default(cuid())
+  propertyId String
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  ipHash     String?
+  createdAt  DateTime @default(now())
+
+  @@index([propertyId])
+  @@index([createdAt])
 }
