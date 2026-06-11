@@ -1,0 +1,345 @@
+{
+  "info": {
+    "name": "Property Listing API",
+    "description": "Complete API collection for the Property Listing platform",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register Agent",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Agent\",\n  \"email\": \"testagent@example.com\",\n  \"password\": \"Password123!\",\n  \"role\": \"AGENT\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "register"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.accessToken) {",
+                  "  pm.environment.set('accessToken', res.accessToken);",
+                  "  pm.test('Token saved', () => pm.expect(res.accessToken).to.be.a('string'));",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Register Seeker",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Seeker\",\n  \"email\": \"testseeker@example.com\",\n  \"password\": \"Password123!\",\n  \"role\": \"SEEKER\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "register"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.accessToken) {",
+                  "  pm.environment.set('accessToken', res.accessToken);",
+                  "  pm.test('Token saved', () => pm.expect(res.accessToken).to.be.a('string'));",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login as Agent",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"agent1@example.com\",\n  \"password\": \"Password123!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "login"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.accessToken) {",
+                  "  pm.environment.set('accessToken', res.accessToken);",
+                  "  pm.test('Token saved', () => pm.expect(res.accessToken).to.be.a('string'));",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login as Seeker",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"seeker@example.com\",\n  \"password\": \"Password123!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "login"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.accessToken) {",
+                  "  pm.environment.set('accessToken', res.accessToken);",
+                  "  pm.test('Token saved', () => pm.expect(res.accessToken).to.be.a('string'));",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "me"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Properties",
+      "item": [
+        {
+          "name": "List Properties (Public)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/properties?page=1&limit=10&sortBy=createdAt&order=desc",
+              "host": ["{{baseUrl}}"],
+              "path": ["properties"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "sortBy", "value": "createdAt" },
+                { "key": "order", "value": "desc" },
+                { "key": "location", "value": "Mumbai", "disabled": true },
+                { "key": "bhk", "value": "2", "disabled": true },
+                { "key": "minPrice", "value": "1000000", "disabled": true },
+                { "key": "maxPrice", "value": "20000000", "disabled": true },
+                { "key": "listingType", "value": "SALE", "disabled": true },
+                { "key": "propertyType", "value": "APARTMENT", "disabled": true }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Property by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/properties/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["properties", ":id"],
+              "variable": [
+                { "key": "id", "value": "REPLACE_WITH_PROPERTY_ID" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "My Properties (Agent)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/properties/mine",
+              "host": ["{{baseUrl}}"],
+              "path": ["properties", "mine"]
+            }
+          }
+        },
+        {
+          "name": "Create Property (Agent)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"New 3BHK in Powai\",\n  \"description\": \"Beautiful apartment with lake view\",\n  \"location\": \"Powai, Mumbai\",\n  \"price\": 18000000,\n  \"bhk\": 3,\n  \"propertyType\": \"APARTMENT\",\n  \"listingType\": \"SALE\",\n  \"areaSqft\": 1500,\n  \"images\": [\"https://example.com/img1.jpg\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/properties",
+              "host": ["{{baseUrl}}"],
+              "path": ["properties"]
+            }
+          }
+        },
+        {
+          "name": "Update Property (Agent)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 17500000,\n  \"title\": \"Updated 3BHK in Powai\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/properties/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["properties", ":id"],
+              "variable": [
+                { "key": "id", "value": "REPLACE_WITH_PROPERTY_ID" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Property (Agent)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/properties/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["properties", ":id"],
+              "variable": [
+                { "key": "id", "value": "REPLACE_WITH_PROPERTY_ID" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Enquiries",
+      "item": [
+        {
+          "name": "Submit Enquiry (Public)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Interested Buyer\",\n  \"email\": \"buyer@example.com\",\n  \"phone\": \"+91-9876543210\",\n  \"message\": \"I would like to schedule a visit.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/properties/:id/enquiries",
+              "host": ["{{baseUrl}}"],
+              "path": ["properties", ":id", "enquiries"],
+              "variable": [
+                { "key": "id", "value": "REPLACE_WITH_PROPERTY_ID" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Submit Enquiry (As Seeker)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Amit Kumar\",\n  \"email\": \"seeker@example.com\",\n  \"phone\": \"+91-9876543210\",\n  \"message\": \"Interested in this property. Please share more details.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/properties/:id/enquiries",
+              "host": ["{{baseUrl}}"],
+              "path": ["properties", ":id", "enquiries"],
+              "variable": [
+                { "key": "id", "value": "REPLACE_WITH_PROPERTY_ID" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get My Enquiries (Agent)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/enquiries",
+              "host": ["{{baseUrl}}"],
+              "path": ["enquiries"],
+              "query": [
+                { "key": "propertyId", "value": "", "disabled": true }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
