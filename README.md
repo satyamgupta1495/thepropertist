@@ -4,6 +4,22 @@ A full-stack property listing platform (real-estate portal) built with NestJS + 
 
 > **Note:** The backend is built with NestJS, which runs on **Node.js + Express** under the hood (default adapter).
 
+## Live Demo
+
+**🔗 [https://thepropertist.youhealrehab.com/](https://thepropertist.youhealrehab.com/)**
+
+### Demo Accounts
+
+All seeded users share the password: **`Password123!`**
+
+| Email | Role | Properties |
+|-------|------|------------|
+| `agent1@example.com` | AGENT | 6 listings |
+| `agent2@example.com` | AGENT | 6 listings |
+| `seeker@example.com` | SEEKER | — |
+
+Seed creates **12 properties**, **~48 enquiries**, and **~250 property views** spread over 6 months for realistic analytics data.
+
 ## Features
 
 - **Public listings** with search by location, filters (BHK, price range, property type, listing type), sorting, and pagination
@@ -90,18 +106,6 @@ Frontend runs at `http://localhost:5173`.
 |----------|-------------|---------|
 | `VITE_API_URL` | Backend API base URL | `http://localhost:3000/api` |
 
-## Test Login Credentials
-
-All seeded users share the password: **`Password123!`**
-
-| Email | Role | Properties |
-|-------|------|------------|
-| `agent1@example.com` | AGENT | 6 listings |
-| `agent2@example.com` | AGENT | 6 listings |
-| `seeker@example.com` | SEEKER | — |
-
-Seed creates **12 properties**, **~48 enquiries**, and **~250 property views** spread over 6 months for realistic analytics data.
-
 ## Migrations & Seed
 
 ```bash
@@ -131,6 +135,4 @@ npx prisma studio              # Browse data (optional)
 
 | Service | URL |
 |---------|-----|
-| API | `<RENDER_URL_PLACEHOLDER>` |
-| Frontend | `<VERCEL_URL_PLACEHOLDER>` |
-| Swagger Docs | `<RENDER_URL_PLACEHOLDER>/api/docs` |
+| Frontend | [https://thepropertist.youhealrehab.com/](https://thepropertist.youhealrehab.com/) |
